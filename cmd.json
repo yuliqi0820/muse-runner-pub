@@ -1,1 +1,1 @@
-{"seq":131,"cmd":[{"op":"goto","url":"https://muse.ai/join"},{"op":"wait","ms":10000}]}
+{"seq":132,"cmd":[{"op":"eval","js":"(async()=>{const r=await fetch('/api/auth/check',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});const t=await r.text();document.title='CHK '+t.slice(0,500);return t.slice(0,900)})()"},{"op":"wait","ms":2000}]}
