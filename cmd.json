@@ -1,1 +1,1 @@
-{"seq":126,"cmd":[{"op":"goto","url":"https://api.ipify.org/?format=json"},{"op":"wait","ms":1500},{"op":"eval","js":"document.body.innerText"},{"op":"goto","url":"https://muse.ai/"},{"op":"wait","ms":12000}]}
+{"seq":127,"cmd":[{"op":"click","text":"Settings"},{"op":"wait","ms":5000}]}
