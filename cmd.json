@@ -1,1 +1,1 @@
-{"seq": 21, "cmd": [{"op": "fill", "sel": "input[aria-label='Mobile number or email']", "value": "1822681918@qq.com"}, {"op": "wait", "ms": 600}, {"op": "click", "sel": "button:has-text('Continue')"}, {"op": "wait", "ms": 6000}, {"op": "click", "sel": "button:has-text('Use password instead')"}, {"op": "wait", "ms": 4000}]}
+{"seq": 22, "cmd": [{"op": "click", "sel": "button:has-text('Forgot password?')"}, {"op": "wait", "ms": 5000}]}
