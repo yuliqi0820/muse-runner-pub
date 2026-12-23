@@ -1,1 +1,1 @@
-{"seq":105,"cmd":[{"op":"eval","js":"(()=>{const ins=[...document.querySelectorAll('input')].map(i=>i.getAttribute('aria-label')||i.name||i.type);return JSON.stringify({ins:ins,txt:document.body.innerText.slice(0,500)})})()"},{"op":"wait","ms":1000}]}
+{"seq":106,"cmd":[{"op":"click","text":"Use another account"},{"op":"wait","ms":4000}]}
