@@ -1,1 +1,1 @@
-{"seq": 102, "cmd": [{"op": "wait", "ms": 9000}]}
+{"seq": 103, "cmd": [{"op": "goto", "url": "https://accountscenter.meta.com/", "wait_until": "domcontentloaded", "timeout": 60000}, {"op": "wait", "ms": 8000}]}
