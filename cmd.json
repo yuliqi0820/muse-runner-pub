@@ -1,1 +1,1 @@
-{"seq":117,"cmd":[{"op":"click","text":"Continue","exact":true},{"op":"wait","ms":12000}]}
+{"seq":118,"cmd":[{"op":"fill","sel":"input[aria-label='Mobile number or email']","value":"yuliqi0820+a1@gmail.com"},{"op":"wait","ms":1500},{"op":"click","text":"Continue"},{"op":"wait","ms":7000}]}
