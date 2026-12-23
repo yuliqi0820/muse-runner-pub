@@ -1,1 +1,1 @@
-{"seq": 5, "cmd": [{"op": "click", "sel": "button:has-text('Reactivate')"}, {"op": "wait", "ms": 12000}]}
+{"seq": 6, "cmd": [{"op": "fill", "sel": "input[aria-label='Mobile number or email']", "value": "1822681918@qq.com"}, {"op": "wait", "ms": 800}, {"op": "click", "sel": "button:has-text('Continue')"}, {"op": "wait", "ms": 9000}]}
