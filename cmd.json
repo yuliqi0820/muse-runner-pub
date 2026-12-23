@@ -1,1 +1,1 @@
-{"seq": 41, "cmd": [{"op": "fill", "sel": "input[aria-label='Mobile number or email']", "value": "m1822681918@163.com"}, {"op": "wait", "ms": 1200}, {"op": "click", "sel": "button:has-text('Continue')"}, {"op": "wait", "ms": 7000}]}
+{"seq": 42, "cmd": [{"op": "fill", "sel": "input[aria-label='6-digit security code']", "value": "730847"}, {"op": "wait", "ms": 8000}]}
