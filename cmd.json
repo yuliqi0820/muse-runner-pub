@@ -1,1 +1,1 @@
-{"seq":135,"cmd":[{"op":"goto","url":"https://muse.ai/"},{"op":"wait","ms":9000},{"op":"fill","sel":"input[aria-label='Mobile number or email']","value":"m1822681918@163.com"},{"op":"wait","ms":1500},{"op":"click","text":"Continue"},{"op":"wait","ms":8000}]}
+{"seq":136,"cmd":[{"op":"fill","sel":"input[aria-label='6-digit security code']","value":"139178"},{"op":"wait","ms":12000}]}
