@@ -1,1 +1,1 @@
-{"seq": 64, "cmd": [{"op": "human", "n": 2}, {"op": "upload", "path": "/tmp/selfie.jpg", "text": "Upload image"}, {"op": "wait", "ms": 5000}]}
+{"seq": 65, "cmd": [{"op": "human", "n": 1}, {"op": "click", "text": "Continue"}, {"op": "wait", "ms": 12000}]}
