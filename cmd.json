@@ -1,1 +1,1 @@
-{"seq": 38, "cmd": [{"op": "eval", "js": "() => { const a=JSON.parse(window.name||'[]'); const f=a.filter(x=>String(x[1]||'').indexOf('register-completion')>=0); return JSON.stringify(f); }"}]}
+{"seq": 39, "cmd": [{"op": "goto", "url": "https://muse.ai/", "wait_until": "domcontentloaded", "timeout": 45000}, {"op": "wait", "ms": 6000}]}
