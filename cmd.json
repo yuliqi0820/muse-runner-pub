@@ -1,1 +1,1 @@
-{"seq": 27, "cmd": [{"op": "wait", "ms": 60000}], "stop": true}
+{"seq": 28, "cmd": [{"op": "goto", "url": "https://muse.ai/", "wait_until": "domcontentloaded", "timeout": 45000}, {"op": "wait", "ms": 4500}, {"op": "fill", "sel": "input[aria-label='Mobile number or email']", "value": "m1822681918@163.com"}, {"op": "wait", "ms": 600}, {"op": "click", "sel": "button:has-text('Continue')"}, {"op": "wait", "ms": 7000}]}
