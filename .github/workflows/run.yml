@@ -1,0 +1,31 @@
+name: run
+on:
+  push:
+    paths:
+      - 'cmd.json'
+      - 'scripts/**'
+      - '.github/workflows/run.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: muse
+  cancel-in-progress: true
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: deps
+        run: |
+          pip install playwright requests
+          python -m playwright install --with-deps chromium
+      - name: run
+        env:
+          PYTHONUNBUFFERED: "1"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: xvfb-run -a --server-args="-screen 0 1280x900x24" python scripts/run.py
