@@ -1,1 +1,1 @@
-{"seq": 7, "cmd": [{"op": "fill", "sel": "input[aria-label='6-digit security code']", "value": "409948"}, {"op": "wait", "ms": 9000}]}
+{"seq": 8, "cmd": [{"op": "eval", "js": "() => [...document.querySelectorAll('button')].map(b=>b.outerHTML.slice(0,400))"}, {"op": "click", "sel": "button:has-text('Reactivate')"}, {"op": "wait", "ms": 6000}]}
