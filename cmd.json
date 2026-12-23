@@ -1,1 +1,1 @@
-{"seq": 74, "stop": true, "cmd": [{"op": "wait", "ms": 500}]}
+{"seq": 75, "cmd": [{"op": "goto", "url": "https://muse.ai/", "wait_until": "domcontentloaded", "timeout": 45000}, {"op": "wait", "ms": 7000}]}
