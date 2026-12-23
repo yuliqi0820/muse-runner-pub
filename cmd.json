@@ -1,1 +1,1 @@
-{"seq": 73, "cmd": [{"op": "click", "text": "I've added my card"}, {"op": "wait", "ms": 6000}]}
+{"seq": 74, "stop": true, "cmd": [{"op": "wait", "ms": 500}]}
