@@ -1,1 +1,1 @@
-{"seq": 3, "cmd": [{"op": "goto", "url": "https://muse.ai/", "wait_until": "domcontentloaded", "timeout": 45000}, {"op": "wait", "ms": 5000}, {"op": "fill", "sel": "input[aria-label='Mobile number or email']", "value": "1822681918@qq.com"}, {"op": "wait", "ms": 1000}, {"op": "click", "sel": "button:has-text('Continue')"}, {"op": "wait", "ms": 9000}]}
+{"seq": 4, "cmd": [{"op": "fill", "sel": "input[aria-label='6-digit security code']", "value": "862862"}, {"op": "wait", "ms": 800}, {"op": "click", "sel": "button:has-text('Confirm')"}, {"op": "wait", "ms": 10000}]}
