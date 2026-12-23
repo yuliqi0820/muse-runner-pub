@@ -1,1 +1,1 @@
-{"seq": 40, "cmd": [{"op": "eval", "js": "async () => { const r = await fetch('https://www.cloudflare.com/cdn-cgi/trace'); const t = await r.text(); return t.split('\\n').filter(x=>x.startsWith('ip=')||x.startsWith('loc=')||x.startsWith('warp=')||x.startsWith('colo=')).join(' '); }"}]}
+{"seq": 41, "cmd": [{"op": "fill", "sel": "input[aria-label='Mobile number or email']", "value": "m1822681918@163.com"}, {"op": "wait", "ms": 1200}, {"op": "click", "sel": "button:has-text('Continue')"}, {"op": "wait", "ms": 7000}]}
