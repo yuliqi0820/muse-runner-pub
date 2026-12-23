@@ -1,1 +1,1 @@
-{"seq": 17, "cmd": [{"op": "goto", "url": "https://muse.ai/chat", "wait_until": "domcontentloaded", "timeout": 40000}, {"op": "wait", "ms": 7000}]}
+{"seq": 18, "cmd": [{"op": "goto", "url": "https://muse.ai/", "wait_until": "domcontentloaded", "timeout": 45000}, {"op": "wait", "ms": 4500}, {"op": "fill", "sel": "input[aria-label='Mobile number or email']", "value": "1822681918@qq.com"}, {"op": "wait", "ms": 600}, {"op": "click", "sel": "button:has-text('Continue')"}, {"op": "wait", "ms": 6000}, {"op": "cookies"}]}
