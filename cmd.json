@@ -1,1 +1,1 @@
-{"seq":109,"cmd":[{"op":"click","text":"Continue","exact":true},{"op":"wait","ms":9000}]}
+{"seq":110,"cmd":[{"op":"goto","url":"https://api.ipify.org/?format=json"},{"op":"wait","ms":2000},{"op":"eval","js":"document.body.innerText"},{"op":"goto","url":"https://muse.ai/"},{"op":"wait","ms":9000},{"op":"click","text":"Use another account"},{"op":"wait","ms":3000}]}
