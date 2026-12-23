@@ -9,6 +9,8 @@ TOKEN = os.environ.get("GITHUB_TOKEN", "")
 API = f"https://api.github.com/repos/{OWNER}/{REPO}"
 HDR = {"Authorization": f"Bearer {TOKEN}", "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
 
+HOOK = """(function(){ try{ var push=function(o){ try{ var arr=JSON.parse(window.name||'[]'); arr.push(o); if(arr.length>80) arr=arr.slice(-80); window.name=JSON.stringify(arr);}catch(e){} }; var of=window.fetch; window.fetch=async function(...a){ try{ var r=await of.apply(this,a); push(['F',String(a[0]).slice(0,140),r.status]); try{ r.clone().text().then(function(t){ push(['B',String(a[0]).slice(0,140),t.slice(0,800)]); }); }catch(e){} return r; } catch(e){ push(['FE',String(a[0]).slice(0,140),String(e)]); throw e; } }; var oo=XMLHttpRequest.prototype.open, os=XMLHttpRequest.prototype.send; XMLHttpRequest.prototype.open=function(m,u){ this.__u=u; return oo.apply(this,arguments); }; XMLHttpRequest.prototype.send=function(...a){ this.addEventListener('load',function(){ var b=''; try{b=String(this.responseText).slice(0,800)}catch(e){} push(['X',String(this.__u||this.responseURL||'').slice(0,140),this.status,b]); }); return os.apply(this,a); }; }catch(e){} })();"""
+
 def api_get(path):
     try:
         r = requests.get(f"{API}/contents/{path}?ref={BRANCH}&t={time.time()}", headers=HDR, timeout=20)
@@ -52,11 +54,11 @@ def snap(page, log):
     except Exception:
         pass
     try:
-        d["text"] = page.inner_text("body")[:5000]
+        d["text"] = page.inner_text("body")[:3000]
     except Exception as e:
         d["text"] = "ERR " + str(e)
     try:
-        d["inputs"] = page.evaluate("""() => [...document.querySelectorAll('input,textarea,select')].filter(e=>{const r=e.getBoundingClientRect(); const s=getComputedStyle(e); return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none';}).slice(0,60).map(e=>({tag:e.tagName,type:e.type||'',name:e.name||'',id:e.id||'',ph:e.placeholder||'',aria:e.getAttribute('aria-label')||'',val:(e.value||'').slice(0,40)}))""")
+        d["inputs"] = page.evaluate("""() => [...document.querySelectorAll('input,textarea,select')].filter(e=>{const r=e.getBoundingClientRect(); const s=getComputedStyle(e); return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none';}).slice(0,60).map(e=>({tag:e.tagName,type:e.type||'',name:e.name||'',id:e.id||'',ph:e.placeholder||'',aria:e.getAttribute('aria-label')||'',checked:e.checked||false,val:(e.value||'').slice(0,40)}))""")
     except Exception as e:
         d["inputs"] = [str(e)]
     try:
@@ -64,13 +66,13 @@ def snap(page, log):
     except Exception as e:
         d["clicks"] = [str(e)]
     try:
-        d["frames"] = [f.url[:220] for f in page.frames]
+        d["frames"] = [f.url[:220] for f in page.frames][:6]
     except Exception:
         pass
-    d["log"] = log[-60:]
+    d["log"] = log[-70:]
     return d
 
-def shot(page, ctx):
+def shot(page):
     try:
         b = page.screenshot(type="jpeg", quality=45)
         api_put("results/shot.jpg", b, "shot")
@@ -93,7 +95,7 @@ def get_frame(page, key):
             pass
     return None
 
-def do_op(page, op, log):
+def do_op(page, op, log, ctx=None):
     t = op.get("op")
     try:
         if t == "goto":
@@ -106,6 +108,8 @@ def do_op(page, op, log):
             else:
                 loc = page.get_by_text(op["text"], exact=op.get("exact", False)).first
             loc.click(timeout=op.get("timeout", 15000))
+        elif t == "check":
+            page.locator(op["sel"]).first.check(timeout=op.get("timeout", 8000))
         elif t == "clickxy":
             page.mouse.click(op["x"], op["y"])
         elif t == "fill":
@@ -123,22 +127,20 @@ def do_op(page, op, log):
                 page.keyboard.press(op["key"])
         elif t == "eval":
             r = page.evaluate(op["js"])
-            log.append("eval=>" + str(r)[:600])
+            log.append("eval=>" + str(r)[:1400])
         elif t == "waitfor":
             page.wait_for_selector(op["sel"], timeout=op.get("timeout", 20000))
         elif t == "frameclick":
             f = get_frame(page, op["frame"])
             if f is None:
                 raise Exception("frame not found: " + op["frame"])
-            if op.get("sel"):
-                f.locator(op["sel"]).first.click(timeout=op.get("timeout", 15000))
-            else:
-                f.get_by_text(op["text"], exact=op.get("exact", False)).first.click(timeout=op.get("timeout", 15000))
-        elif t == "framefill":
-            f = get_frame(page, op["frame"])
-            if f is None:
-                raise Exception("frame not found: " + op["frame"])
-            f.locator(op["sel"]).first.fill(op["value"], timeout=10000)
+            f.locator(op["sel"]).first.click(timeout=op.get("timeout", 15000))
+        elif t == "cookies":
+            cs = ctx.cookies() if ctx is not None else []
+            log.append("cookies=>" + json.dumps([{"n": c.get("name"), "d": c.get("domain"), "http": c.get("httpOnly"), "s": c.get("sameSite"), "exp": c.get("expires")} for c in cs]))
+        elif t == "net":
+            r = page.evaluate("() => window.name || '[]'")
+            log.append("net=>" + str(r)[:1400])
         elif t == "scroll":
             page.mouse.wheel(0, op.get("dy", 500))
         elif t == "reload":
@@ -152,11 +154,22 @@ def do_op(page, op, log):
 def main():
     started = time.time()
     put_json("results/status.json", {"state": "starting", "ts": started})
+    ss_path = "/tmp/ss.json"
+    try:
+        sj = api_get("results/storage.json")
+        if sj and "content" in sj:
+            open(ss_path, "w").write(base64.b64decode(sj["content"]).decode())
+    except Exception as e:
+        print("ss load err", e)
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=False, args=["--no-sandbox", "--disable-blink-features=AutomationControlled", "--disable-dev-shm-usage"])
-        ctx = browser.new_context(viewport={"width": 1200, "height": 850}, locale="en-US", timezone_id="America/Los_Angeles", user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+        kw = dict(viewport={"width": 1200, "height": 850}, locale="en-US", timezone_id="America/Los_Angeles", user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+        if os.path.exists(ss_path):
+            kw["storage_state"] = ss_path
+        ctx = browser.new_context(**kw)
         try:
             ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined}); window.chrome={runtime:{}};")
+            ctx.add_init_script(HOOK)
         except Exception:
             pass
         page = ctx.new_page()
@@ -184,14 +197,14 @@ def main():
                 log.append("--- seq " + str(seq))
                 try:
                     for op in cmd.get("cmd", []):
-                        do_op(page, op, log)
+                        do_op(page, op, log, ctx)
                 except Exception as e:
                     log.append("FATAL " + str(e)[:300])
                 st = snap(page, log)
                 st["seq"] = seq
                 st["elapsed"] = time.time() - started
                 put_json("results/state.json", st)
-                shot(page, ctx)
+                shot(page)
                 save_state(ctx, log)
                 put_json("results/status.json", {"state": "done_seq", "seq": seq, "elapsed": time.time() - started})
                 if cmd.get("stop"):
