@@ -1,1 +1,1 @@
-{"seq": 87, "cmd": [{"op": "eval", "js": "async () => { try { const a=await fetch('https://api.ipify.org?format=json'); const j=await a.json(); const b=await fetch('https://ipapi.co/json/'); const k=await b.json(); return JSON.stringify({ip:j.ip,country:k.country_name,region:k.region,city:k.city,org:k.org}).slice(0,300); } catch(e){ return 'err '+String(e).slice(0,150); } }"}]}
+{"seq": 88, "cmd": [{"op": "goto", "url": "https://ipapi.co/json/", "wait_until": "domcontentloaded", "timeout": 45000}, {"op": "wait", "ms": 3000}]}
