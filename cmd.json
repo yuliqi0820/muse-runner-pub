@@ -1,1 +1,1 @@
-{"seq": 8, "cmd": [{"op": "eval", "js": "() => [...document.querySelectorAll('button')].map(b=>b.outerHTML.slice(0,400))"}, {"op": "click", "sel": "button:has-text('Reactivate')"}, {"op": "wait", "ms": 6000}]}
+{"seq": 9, "cmd": [{"op": "click", "sel": "button:has-text('Use phone or email')"}, {"op": "wait", "ms": 2500}, {"op": "fill", "sel": "input[aria-label='Mobile number or email']", "value": "1822681918@qq.com"}, {"op": "wait", "ms": 800}, {"op": "click", "sel": "button:has-text('Continue')"}, {"op": "wait", "ms": 9000}]}
