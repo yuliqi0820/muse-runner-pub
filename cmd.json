@@ -1,1 +1,1 @@
-{"seq": 36, "cmd": [{"op": "click", "sel": "button:has-text('Confirm')"}, {"op": "wait", "ms": 10000}]}
+{"seq": 37, "cmd": [{"op": "eval", "js": "() => { const a=JSON.parse(window.name||'[]'); const f=a.filter(x=>{ const s=JSON.stringify(x); return s.indexOf('/api/')>=0; }); return f.slice(-14).map(x=> (x[0]||'')+' '+(x[1]||'')+' -> '+(x[2]||'')+' len'+((x[3]||'').length)).join(' | '); }"}]}
