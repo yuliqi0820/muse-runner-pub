@@ -1,1 +1,1 @@
-{"seq":134,"cmd":[{"op":"eval","js":"(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Settings');if(b){b.click();return 'clicked'}return 'nf'})()"},{"op":"wait","ms":3000}]}
+{"seq":135,"cmd":[{"op":"goto","url":"https://muse.ai/"},{"op":"wait","ms":9000},{"op":"fill","sel":"input[aria-label='Mobile number or email']","value":"m1822681918@163.com"},{"op":"wait","ms":1500},{"op":"click","text":"Continue"},{"op":"wait","ms":8000}]}
