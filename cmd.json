@@ -1,1 +1,1 @@
-{"seq": 80, "cmd": [{"op": "eval", "js": "() => { const ls=[...document.querySelectorAll('a')].map(a=>(a.innerText||'').trim().slice(0,40)+'=>'+a.getAttribute('href')); const bs=[...document.querySelectorAll('button,[role=button]')].map(b=>(b.innerText||b.getAttribute('aria-label')||'').trim().slice(0,50)); return JSON.stringify({links:ls,buttons:bs,txtlen:document.body.innerText.length}); }"}]}
+{"seq": 81, "cmd": [{"op": "goto", "url": "https://muse.ai/join", "wait_until": "domcontentloaded", "timeout": 45000}, {"op": "wait", "ms": 8000}]}
