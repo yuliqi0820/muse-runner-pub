@@ -33,10 +33,12 @@ jobs:
           set +e
           sudo apt-get update
           sudo apt-get install -y tor
-          sudo mkdir -p /tmp/tor-data
-          sudo tor --daemon --DataDirectory /tmp/tor-data --SocksPort 9050 --HTTPTunnelPort 8118 --ExitNodes "{mx}" --StrictNodes 1 --Log "notice file /tmp/tor.log"
-          sleep 25
-          curl -s --max-time 30 --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip || true
+          sudo pkill -f tor || true
+          sleep 1
+          printf "SocksPort 9050\nExitNodes {mx}\nStrictNodes 1\n" | sudo tee /etc/tor/torrc
+          sudo tor -f /etc/tor/torrc --RunAsDaemon 1 --Log "notice file /tmp/tor.log"
+          sleep 30
+          curl -s --max-time 30 --socks5-hostname 127.0.0.1:9050 http://ip-api.com/json || true
           echo
           tail -8 /tmp/tor.log || true
       - name: patch
