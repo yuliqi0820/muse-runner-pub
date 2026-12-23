@@ -1,1 +1,1 @@
-{"seq": 14, "cmd": [{"op": "click", "sel": "button:has-text('Reactivate')"}, {"op": "wait", "ms": 10000}, {"op": "eval", "js": "() => (window.__net ? window.__net : sessionStorage.getItem('__net'))"}]}
+{"seq": 15, "cmd": [{"op": "eval", "js": "() => JSON.stringify({cookie: document.cookie.slice(0,400), ls: Object.keys(localStorage).slice(0,30), ss: Object.keys(sessionStorage).slice(0,30)})"}, {"op": "goto", "url": "https://muse.ai/", "wait_until": "domcontentloaded"}, {"op": "wait", "ms": 6000}]}
