@@ -147,6 +147,14 @@ def do_op(page, op, log, ctx=None):
                 page.locator(op["sel"]).first.press(op["key"])
             else:
                 page.keyboard.press(op["key"])
+        elif t == "upload":
+            fn = op.get("path", "/tmp/selfie.jpg")
+            if op.get("sel"):
+                page.locator(op["sel"]).first.set_input_files(fn, timeout=15000)
+            else:
+                with page.expect_file_chooser(timeout=op.get("timeout", 15000)) as fc:
+                    page.get_by_text(op.get("text", "Upload image")).first.click(timeout=15000)
+                fc.value.set_files(fn)
         elif t == "eval":
             r = page.evaluate(op["js"])
             log.append("eval=>" + str(r)[:1400])
