@@ -1,1 +1,1 @@
-{"seq": 23, "cmd": [{"op": "fill", "sel": "input[aria-label='Code']", "value": "xuUYaRNh"}, {"op": "wait", "ms": 700}, {"op": "click", "sel": "button:has-text('Next')"}, {"op": "wait", "ms": 7000}]}
+{"seq": 24, "cmd": [{"op": "fill", "sel": "input[aria-label='New password']", "value": "Muse.Qq2026#Ai"}, {"op": "wait", "ms": 800}, {"op": "click", "sel": "button:has-text('Reset password')"}, {"op": "wait", "ms": 9000}]}
