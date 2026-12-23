@@ -1,1 +1,1 @@
-{"seq": 69, "cmd": [{"op": "human", "n": 2}, {"op": "click", "text": "Create new account"}, {"op": "wait", "ms": 9000}]}
+{"seq": 70, "cmd": [{"op": "mtype", "sel": "input[aria-label='Mobile number or email']", "value": "m1822681918@163.com", "delay": 85}, {"op": "wait", "ms": 900}, {"op": "human", "n": 1}, {"op": "click", "sel": "button:has-text('Continue')"}, {"op": "wait", "ms": 7000}]}
