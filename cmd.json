@@ -1,1 +1,1 @@
-{"seq": 24, "cmd": [{"op": "fill", "sel": "input[aria-label='New password']", "value": "Muse.Qq2026#Ai"}, {"op": "wait", "ms": 800}, {"op": "click", "sel": "button:has-text('Reset password')"}, {"op": "wait", "ms": 9000}]}
+{"seq": 25, "cmd": [{"op": "eval", "js": "() => { const a=JSON.parse(window.name||'[]'); const f=a.filter(x=>JSON.stringify(x).includes('auth')||JSON.stringify(x).includes('password')||JSON.stringify(x).includes('reset')); return JSON.stringify(f.slice(-12)); }"}]}
