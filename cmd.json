@@ -1,1 +1,1 @@
-{"seq":107,"cmd":[{"op":"fill","sel":"input[aria-label='Mobile number or email']","value":"yuliqi0820@gmail.com"},{"op":"wait","ms":1500},{"op":"click","text":"Continue"},{"op":"wait","ms":7000}]}
+{"seq":108,"cmd":[{"op":"fill","sel":"input[aria-label='6-digit security code']","value":"366718"},{"op":"wait","ms":2000},{"op":"click","text":"Confirm"},{"op":"wait","ms":8000}]}
