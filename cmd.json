@@ -1,1 +1,1 @@
-{"seq":113,"cmd":[{"op":"click","text":"Create new account","exact":true},{"op":"wait","ms":10000}]}
+{"seq":114,"cmd":[{"op":"fill","sel":"input[aria-label='Mobile number or email']","value":"yuliqi0820@gmail.com"},{"op":"wait","ms":1500},{"op":"click","text":"Continue"},{"op":"wait","ms":7000}]}
