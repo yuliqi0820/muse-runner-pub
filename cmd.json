@@ -1,1 +1,1 @@
-{"seq":128,"cmd":[{"op":"goto","url":"https://accountscenter.meta.com/"},{"op":"wait","ms":12000}]}
+{"seq":129,"cmd":[{"op":"goto","url":"https://accountscenter.meta.com/info_and_permissions/"},{"op":"wait","ms":10000}]}
