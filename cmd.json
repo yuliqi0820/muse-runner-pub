@@ -1,1 +1,1 @@
-{"seq": 33, "cmd": [{"op": "click", "text": "Resend code"}, {"op": "wait", "ms": 6000}]}
+{"seq": 34, "cmd": [{"op": "fill", "sel": "input[aria-label='6-digit security code']", "value": "023851"}, {"op": "wait", "ms": 9000}]}
