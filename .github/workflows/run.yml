@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   run:
-    runs-on: macos-14
+    runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -22,9 +22,20 @@ jobs:
       - name: deps
         run: |
           pip install playwright requests
-          python -m playwright install chromium
+          python -m playwright install --with-deps chromium
+      - name: warp
+        run: |
+          set +e
+          curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor --output /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list
+          sudo apt-get update
+          sudo apt-get install -y cloudflare-warp
+          warp-cli --accept-tos registration new
+          warp-cli --accept-tos connect
+          sleep 10
+          curl -s --max-time 10 https://www.cloudflare.com/cdn-cgi/trace || true
       - name: run
         env:
           PYTHONUNBUFFERED: "1"
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/run.py
+        run: xvfb-run -a --server-args="-screen 0 1280x900x24" python scripts/run.py
