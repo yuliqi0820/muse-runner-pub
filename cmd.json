@@ -1,1 +1,1 @@
-{"seq": 71, "cmd": [{"op": "mtype", "sel": "input[aria-label='6-digit security code']", "value": "687691", "delay": 120}, {"op": "wait", "ms": 9000}]}
+{"seq": 72, "cmd": [{"op": "human", "n": 1}, {"op": "click", "text": "Continue", "exact": true}, {"op": "wait", "ms": 12000}]}
