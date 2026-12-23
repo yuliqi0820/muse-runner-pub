@@ -23,31 +23,26 @@ jobs:
         run: |
           pip install playwright requests pillow
           python -m playwright install --with-deps chromium
+      - name: warp
+        run: |
+          set +e
+          curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor --output /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list
+          sudo apt-get update
+          sudo apt-get install -y cloudflare-warp
+          warp-cli --accept-tos registration new
+          warp-cli --accept-tos connect
+          sleep 10
+          curl -s --max-time 10 https://www.cloudflare.com/cdn-cgi/trace || true
       - name: selfie
         run: |
           set +e
           curl -fL --retry 3 --max-time 90 -o /tmp/selfie.raw "https://aka.doubaocdn.com/s/CJYBhpR4TU"
-          python -c "from PIL import Image; im=Image.open('/tmp/selfie.raw'); im.convert('RGB').save('/tmp/selfie.jpg','JPEG',quality=88)"
-      - name: tor
-        run: |
-          set +e
-          sudo apt-get update
-          sudo apt-get install -y tor
-          sudo pkill -f tor || true
-          sleep 1
-          printf "SocksPort 9050\nExitNodes {mx}\nStrictNodes 1\n" | sudo tee /etc/tor/torrc
-          sudo tor -f /etc/tor/torrc --RunAsDaemon 1 --Log "notice file /tmp/tor.log"
-          sleep 30
-          curl -s --max-time 30 --socks5-hostname 127.0.0.1:9050 http://ip-api.com/json || true
-          echo
-          tail -8 /tmp/tor.log || true
-      - name: patch
-        run: |
-          sed -i 's/browser = p.chromium.launch(channel="chrome", headless=False,/browser = p.chromium.launch(channel="chrome", headless=False, proxy=(({"server": os.environ["PROXY"]}) if os.environ.get("PROXY") else None),/' scripts/run.py
-          grep -n "chromium.launch" scripts/run.py
+          ls -la /tmp/selfie.raw
+          python -c "from PIL import Image; im=Image.open('/tmp/selfie.raw'); print(im.size, im.format); im.convert('RGB').save('/tmp/selfie.jpg','JPEG',quality=88); print('converted')"
+          ls -la /tmp/selfie.jpg
       - name: run
         env:
           PYTHONUNBUFFERED: "1"
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PROXY: "socks5://127.0.0.1:9050"
         run: xvfb-run -a --server-args="-screen 0 1280x900x24" python scripts/run.py
