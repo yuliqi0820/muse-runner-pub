@@ -1,1 +1,1 @@
-{"seq": 20, "cmd": [{"op": "eval", "js": "() => { window.name='[]'; return 'cleared'; }"}, {"op": "click", "sel": "button:has-text('Reactivate')"}, {"op": "wait", "ms": 9000}, {"op": "net"}, {"op": "cookies"}]}
+{"seq": 21, "cmd": [{"op": "fill", "sel": "input[aria-label='Mobile number or email']", "value": "1822681918@qq.com"}, {"op": "wait", "ms": 600}, {"op": "click", "sel": "button:has-text('Continue')"}, {"op": "wait", "ms": 6000}, {"op": "click", "sel": "button:has-text('Use password instead')"}, {"op": "wait", "ms": 4000}]}
