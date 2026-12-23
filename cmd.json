@@ -1,1 +1,1 @@
-{"seq": 77, "cmd": [{"op": "click", "sel": "[aria-label='Open Popover'], [aria-label*='Popover']"}, {"op": "wait", "ms": 2500}]}
+{"seq": 78, "cmd": [{"op": "goto", "url": "https://muse.ai/", "wait_until": "domcontentloaded", "timeout": 45000}, {"op": "wait", "ms": 6000}, {"op": "click", "text": "Sign up as m1822681918@163.com"}, {"op": "wait", "ms": 9000}]}
