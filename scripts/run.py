@@ -1,0 +1,207 @@
+import os, sys, json, base64, time, traceback
+import requests
+from playwright.sync_api import sync_playwright
+
+OWNER = "yuliqi0820"
+REPO = "muse-runner-pub"
+BRANCH = "main"
+TOKEN = os.environ.get("GITHUB_TOKEN", "")
+API = f"https://api.github.com/repos/{OWNER}/{REPO}"
+HDR = {"Authorization": f"Bearer {TOKEN}", "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+
+def api_get(path):
+    try:
+        r = requests.get(f"{API}/contents/{path}?ref={BRANCH}&t={time.time()}", headers=HDR, timeout=20)
+        if r.status_code == 404:
+            return None
+        if r.status_code != 200:
+            print("get fail", path, r.status_code, r.text[:200])
+            return None
+        return r.json()
+    except Exception as e:
+        print("get err", e)
+        return None
+
+def api_put(path, data, msg):
+    for _ in range(3):
+        try:
+            ex = api_get(path)
+            body = {"message": msg, "content": base64.b64encode(data).decode(), "branch": BRANCH}
+            if isinstance(ex, dict) and "sha" in ex:
+                body["sha"] = ex["sha"]
+            r = requests.put(f"{API}/contents/{path}", headers=HDR, json=body, timeout=30)
+            if r.status_code in (200, 201):
+                return True
+            print("put fail", path, r.status_code, r.text[:200])
+        except Exception as e:
+            print("put err", e)
+        time.sleep(2)
+    return False
+
+def put_json(path, obj):
+    return api_put(path, json.dumps(obj, ensure_ascii=False).encode(), "upd " + path)
+
+def snap(page, log):
+    d = {"ts": time.time(), "url": "", "title": "", "text": "", "inputs": [], "clicks": [], "frames": []}
+    try:
+        d["url"] = page.url
+    except Exception as e:
+        d["url"] = "ERR " + str(e)
+    try:
+        d["title"] = page.title()
+    except Exception:
+        pass
+    try:
+        d["text"] = page.inner_text("body")[:5000]
+    except Exception as e:
+        d["text"] = "ERR " + str(e)
+    try:
+        d["inputs"] = page.evaluate("""() => [...document.querySelectorAll('input,textarea,select')].filter(e=>{const r=e.getBoundingClientRect(); const s=getComputedStyle(e); return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none';}).slice(0,60).map(e=>({tag:e.tagName,type:e.type||'',name:e.name||'',id:e.id||'',ph:e.placeholder||'',aria:e.getAttribute('aria-label')||'',val:(e.value||'').slice(0,40)}))""")
+    except Exception as e:
+        d["inputs"] = [str(e)]
+    try:
+        d["clicks"] = page.evaluate("""() => [...document.querySelectorAll('button,[role=button],a,[role=link],input[type=submit]')].filter(e=>{const r=e.getBoundingClientRect(); const s=getComputedStyle(e); return r.width>0&&r.height>0&&s.visibility!=='hidden';}).slice(0,120).map(e=>({tag:e.tagName,txt:(e.innerText||e.value||e.getAttribute('aria-label')||'').replace(/\\s+/g,' ').trim().slice(0,70),href:(e.getAttribute('href')||'').slice(0,120)}))""")
+    except Exception as e:
+        d["clicks"] = [str(e)]
+    try:
+        d["frames"] = [f.url[:220] for f in page.frames]
+    except Exception:
+        pass
+    d["log"] = log[-60:]
+    return d
+
+def shot(page, ctx):
+    try:
+        b = page.screenshot(type="jpeg", quality=45)
+        api_put("results/shot.jpg", b, "shot")
+    except Exception as e:
+        print("shot err", e)
+
+def save_state(ctx, log):
+    try:
+        sj = ctx.storage_state()
+        put_json("results/storage.json", sj)
+    except Exception as e:
+        log.append("storage err " + str(e)[:120])
+
+def get_frame(page, key):
+    for f in page.frames:
+        try:
+            if key in (f.url or ""):
+                return f
+        except Exception:
+            pass
+    return None
+
+def do_op(page, op, log):
+    t = op.get("op")
+    try:
+        if t == "goto":
+            page.goto(op["url"], wait_until=op.get("wait_until", "domcontentloaded"), timeout=op.get("timeout", 60000))
+        elif t == "wait":
+            page.wait_for_timeout(op.get("ms", 1000))
+        elif t == "click":
+            if op.get("sel"):
+                loc = page.locator(op["sel"]).first
+            else:
+                loc = page.get_by_text(op["text"], exact=op.get("exact", False)).first
+            loc.click(timeout=op.get("timeout", 15000))
+        elif t == "clickxy":
+            page.mouse.click(op["x"], op["y"])
+        elif t == "fill":
+            loc = page.locator(op["sel"]).first
+            loc.click(timeout=8000)
+            loc.fill(op["value"], timeout=10000)
+        elif t == "type":
+            loc = page.locator(op["sel"]).first
+            loc.click(timeout=8000)
+            loc.type(op["value"], delay=op.get("delay", 60))
+        elif t == "press":
+            if op.get("sel"):
+                page.locator(op["sel"]).first.press(op["key"])
+            else:
+                page.keyboard.press(op["key"])
+        elif t == "eval":
+            r = page.evaluate(op["js"])
+            log.append("eval=>" + str(r)[:600])
+        elif t == "waitfor":
+            page.wait_for_selector(op["sel"], timeout=op.get("timeout", 20000))
+        elif t == "frameclick":
+            f = get_frame(page, op["frame"])
+            if f is None:
+                raise Exception("frame not found: " + op["frame"])
+            if op.get("sel"):
+                f.locator(op["sel"]).first.click(timeout=op.get("timeout", 15000))
+            else:
+                f.get_by_text(op["text"], exact=op.get("exact", False)).first.click(timeout=op.get("timeout", 15000))
+        elif t == "framefill":
+            f = get_frame(page, op["frame"])
+            if f is None:
+                raise Exception("frame not found: " + op["frame"])
+            f.locator(op["sel"]).first.fill(op["value"], timeout=10000)
+        elif t == "scroll":
+            page.mouse.wheel(0, op.get("dy", 500))
+        elif t == "reload":
+            page.reload(wait_until="domcontentloaded")
+        else:
+            raise Exception("unknown op " + str(t))
+        log.append("OK " + str(t) + " " + str(op.get("sel") or op.get("text") or op.get("url") or "")[:60])
+    except Exception as e:
+        log.append("ERR " + str(t) + ": " + str(e)[:220])
+
+def main():
+    started = time.time()
+    put_json("results/status.json", {"state": "starting", "ts": started})
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=False, args=["--no-sandbox", "--disable-blink-features=AutomationControlled", "--disable-dev-shm-usage"])
+        ctx = browser.new_context(viewport={"width": 1200, "height": 850}, locale="en-US", timezone_id="America/Los_Angeles", user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+        try:
+            ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined}); window.chrome={runtime:{}};")
+        except Exception:
+            pass
+        page = ctx.new_page()
+        log = []
+        try:
+            page.on("dialog", lambda d: d.accept())
+        except Exception:
+            pass
+        last_seq = None
+        put_json("results/status.json", {"state": "waiting", "ts": time.time()})
+        while time.time() - started < 2050:
+            c = api_get("cmd.json")
+            if c is None:
+                time.sleep(2)
+                continue
+            try:
+                txt = base64.b64decode(c["content"]).decode()
+                cmd = json.loads(txt)
+            except Exception as e:
+                time.sleep(2)
+                continue
+            seq = cmd.get("seq")
+            if seq != last_seq:
+                last_seq = seq
+                log.append("--- seq " + str(seq))
+                try:
+                    for op in cmd.get("cmd", []):
+                        do_op(page, op, log)
+                except Exception as e:
+                    log.append("FATAL " + str(e)[:300])
+                st = snap(page, log)
+                st["seq"] = seq
+                st["elapsed"] = time.time() - started
+                put_json("results/state.json", st)
+                shot(page, ctx)
+                save_state(ctx, log)
+                put_json("results/status.json", {"state": "done_seq", "seq": seq, "elapsed": time.time() - started})
+                if cmd.get("stop"):
+                    break
+            time.sleep(2)
+        put_json("results/status.json", {"state": "exited", "elapsed": time.time() - started})
+        try:
+            browser.close()
+        except Exception:
+            pass
+
+if __name__ == "__main__":
+    main()
