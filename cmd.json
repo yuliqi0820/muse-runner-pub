@@ -1,1 +1,1 @@
-{"seq": 26, "cmd": [{"op": "eval", "js": "() => { const a=JSON.parse(window.name||'[]'); const f=a.filter(x=>{ const s=JSON.stringify(x); return (s.indexOf('password')>=0 || s.indexOf('reset')>=0 || s.indexOf('confirm')>=0) && s.indexOf('send-otp')<0; }); return JSON.stringify(f.slice(-3)); }"}]}
+{"seq": 27, "cmd": [{"op": "wait", "ms": 60000}], "stop": true}
