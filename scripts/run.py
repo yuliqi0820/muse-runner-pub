@@ -1,4 +1,4 @@
-import os, sys, json, base64, time, traceback
+import os, sys, json, base64, time, traceback, random
 import requests
 from playwright.sync_api import sync_playwright
 
@@ -10,6 +10,8 @@ API = f"https://api.github.com/repos/{OWNER}/{REPO}"
 HDR = {"Authorization": f"Bearer {TOKEN}", "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
 
 HOOK = """(function(){ try{ var push=function(o){ try{ var arr=JSON.parse(window.name||'[]'); arr.push(o); if(arr.length>80) arr=arr.slice(-80); window.name=JSON.stringify(arr);}catch(e){} }; var of=window.fetch; window.fetch=async function(...a){ try{ var r=await of.apply(this,a); push(['F',String(a[0]).slice(0,140),r.status]); try{ r.clone().text().then(function(t){ push(['B',String(a[0]).slice(0,140),t.slice(0,800)]); }); }catch(e){} return r; } catch(e){ push(['FE',String(a[0]).slice(0,140),String(e)]); throw e; } }; var oo=XMLHttpRequest.prototype.open, os=XMLHttpRequest.prototype.send; XMLHttpRequest.prototype.open=function(m,u){ this.__u=u; return oo.apply(this,arguments); }; XMLHttpRequest.prototype.send=function(...a){ this.addEventListener('load',function(){ var b=''; try{b=String(this.responseText).slice(0,800)}catch(e){} push(['X',String(this.__u||this.responseURL||'').slice(0,140),this.status,b]); }); return os.apply(this,a); }; }catch(e){} })();"""
+
+REQS = []
 
 def api_get(path):
     try:
@@ -69,6 +71,10 @@ def snap(page, log):
         d["frames"] = [f.url[:220] for f in page.frames][:6]
     except Exception:
         pass
+    try:
+        d["reqs"] = REQS[-40:]
+    except Exception:
+        pass
     d["log"] = log[-70:]
     return d
 
@@ -120,6 +126,22 @@ def do_op(page, op, log, ctx=None):
             loc = page.locator(op["sel"]).first
             loc.click(timeout=8000)
             loc.type(op["value"], delay=op.get("delay", 60))
+        elif t == "mtype":
+            loc = page.locator(op["sel"]).first
+            loc.click(timeout=8000)
+            page.wait_for_timeout(random.randint(200, 500))
+            loc.press_sequentially(op["value"], delay=op.get("delay", 90))
+        elif t == "human":
+            try:
+                vw = page.viewport_size or {"width": 1200, "height": 800}
+                for _ in range(int(op.get("n", 3))):
+                    page.mouse.move(random.randint(160, vw["width"] - 160), random.randint(140, vw["height"] - 160), steps=random.randint(8, 18))
+                    page.wait_for_timeout(random.randint(250, 700))
+                if op.get("scroll"):
+                    page.mouse.wheel(0, int(op.get("scroll")))
+                    page.wait_for_timeout(random.randint(500, 1200))
+            except Exception as e:
+                log.append("human err " + str(e)[:100])
         elif t == "press":
             if op.get("sel"):
                 page.locator(op["sel"]).first.press(op["key"])
@@ -162,17 +184,27 @@ def main():
     except Exception as e:
         print("ss load err", e)
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False, args=["--no-sandbox", "--disable-blink-features=AutomationControlled", "--disable-dev-shm-usage"])
-        kw = dict(viewport={"width": 1200, "height": 850}, locale="en-US", timezone_id="America/Los_Angeles", user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+        browser = p.chromium.launch(channel="chrome", headless=False, ignore_default_args=["--enable-automation"], args=["--no-sandbox", "--disable-blink-features=AutomationControlled", "--disable-dev-shm-usage"])
+        kw = dict(viewport={"width": 1280, "height": 800}, locale="en-US", timezone_id="America/Chicago")
         if os.path.exists(ss_path):
             kw["storage_state"] = ss_path
         ctx = browser.new_context(**kw)
         try:
-            ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined}); window.chrome={runtime:{}};")
+            ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined});")
             ctx.add_init_script(HOOK)
         except Exception:
             pass
         page = ctx.new_page()
+        try:
+            def on_req(r):
+                try:
+                    if "/api/" in r.url or "graphql" in r.url:
+                        REQS.append(r.method + " " + r.url[:160] + " " + (r.post_data or "")[:400])
+                except Exception:
+                    pass
+            page.on("request", on_req)
+        except Exception:
+            pass
         log = []
         try:
             page.on("dialog", lambda d: d.accept())
