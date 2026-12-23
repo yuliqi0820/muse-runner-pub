@@ -1,1 +1,1 @@
-{"seq": 103, "cmd": [{"op": "goto", "url": "https://accountscenter.meta.com/", "wait_until": "domcontentloaded", "timeout": 60000}, {"op": "wait", "ms": 8000}]}
+{"seq":104,"cmd":[{"op":"goto","url":"https://muse.ai/"},{"op":"wait","ms":10000},{"op":"eval","js":"(()=>{const els=[...document.querySelectorAll('div,span,a,button')];const t=els.find(e=>e.textContent.trim()==='Use another account');if(t){t.click();return 'clicked'}return 'nf:'+document.body.innerText.slice(0,300)})()"},{"op":"wait","ms":3000}]}
