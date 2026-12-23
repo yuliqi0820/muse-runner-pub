@@ -1,1 +1,1 @@
-{"seq":110,"cmd":[{"op":"goto","url":"https://api.ipify.org/?format=json"},{"op":"wait","ms":2000},{"op":"eval","js":"document.body.innerText"},{"op":"goto","url":"https://muse.ai/"},{"op":"wait","ms":9000},{"op":"click","text":"Use another account"},{"op":"wait","ms":3000}]}
+{"seq":111,"cmd":[{"op":"fill","sel":"input[aria-label='Mobile number or email']","value":"yuliqi0820@gmail.com"},{"op":"wait","ms":1500},{"op":"click","text":"Continue"},{"op":"wait","ms":7000}]}
