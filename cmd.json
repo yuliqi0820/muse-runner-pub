@@ -1,1 +1,1 @@
-{"seq":229,"cmd":[{"op":"eval","js":"(()=>{try{const a=JSON.parse(window.name||'[]');return a.filter(x=>/native|restart|session|hatch/.test(String(x[1]))).slice(-8).map(x=>x.map(y=>String(y).slice(0,400)).join(' | ')).join(' ;; ').slice(-1300)}catch(e){return 'err '+e}})()"},{"op":"wait","ms":500}]}
+{"seq":230,"cmd":[{"op":"eval","js":"(()=>{try{const a=JSON.parse(window.name||'[]');const b=a.filter(x=>String(x[1]).includes('register-completion')&&String(x[0])==='B');return b.length?String(b[b.length-1][2]):'none'}catch(e){return 'err '+e}})()"},{"op":"wait","ms":400}]}
