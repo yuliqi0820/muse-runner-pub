@@ -1,1 +1,1 @@
-{"seq":173,"cmd":[{"op":"eval","js":"(()=>{const s=[...document.querySelectorAll('select')];return s.length+' :: '+s.map(x=>x.outerHTML.slice(0,220)).join(' || ')})()"},{"op":"wait","ms":2000}]}
+{"seq":174,"cmd":[{"op":"click","text":"December","exact":true},{"op":"wait","ms":2000}]}
