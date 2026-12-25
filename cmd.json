@@ -1,1 +1,1 @@
-{"seq":158,"cmd":[{"op":"fill","sel":"input[type=text]","value":"renovsam@guerrillamailblock.com"},{"op":"wait","ms":800},{"op":"click","text":"Continue","exact":true},{"op":"wait","ms":9000}]}
+{"seq":159,"cmd":[{"op":"eval","js":"JSON.stringify([...document.querySelectorAll('input')].map(e=>e.outerHTML.slice(0,200)))"},{"op":"wait","ms":1500}]}
