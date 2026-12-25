@@ -1,1 +1,1 @@
-{"seq":297,"cmd":[{"op":"fill","sel":"input[type=\"text\"], input[type=\"email\"], input\",\"","value":"yuliqi0820@gmail.com"}]}
+{"seq":298,"cmd":[{"op":"eval","js":"(()=>{const i=document.querySelector('input');const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(i,'yuliqi0820@gmail.com');i.dispatchEvent(new Event('input',{bubbles:true}));return i.value})()"},{"op":"wait","ms":600},{"op":"click","text":"Continue","exact":true},{"op":"wait","ms":5000},{"op":"check"}]}
