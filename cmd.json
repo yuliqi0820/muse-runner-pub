@@ -1,1 +1,1 @@
-{"seq":258,"cmd":[{"op":"clickxy","x":872,"y":525},{"op":"wait","ms":3500},{"op":"check"}]}
+{"seq":259,"cmd":[{"op":"goto","url":"https://accounts.google.com/signin/recovery"},{"op":"wait","ms":3500},{"op":"fill","sel":"input[name=\"identifier\"]","value":"8618410994059"},{"op":"wait","ms":500},{"op":"press","key":"Enter"},{"op":"wait","ms":4500},{"op":"check"}]}
