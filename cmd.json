@@ -1,1 +1,1 @@
-{"seq":279,"cmd":[{"op":"check"}]}
+{"seq":280,"cmd":[{"op":"goto","url":"https://accounts.google.com/signup","timeout":60000},{"op":"wait","ms":4500},{"op":"check"}]}
