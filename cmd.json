@@ -1,1 +1,1 @@
-{"seq":142,"cmd":[{"op":"eval","js":"(()=>{const b=[...document.querySelectorAll('button')].map(x=>x.outerHTML.slice(0,300));return JSON.stringify({btns:b,body:document.body.innerText.slice(0,200),head:document.head.innerHTML.slice(0,900)})})()"},{"op":"wait","ms":1500}]}
+{"seq":143,"cmd":[{"op":"click","sel":"button[aria-label='Settings']"},{"op":"wait","ms":4000}]}
