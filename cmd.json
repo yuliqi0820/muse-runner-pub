@@ -1,1 +1,1 @@
-{"seq":174,"cmd":[{"op":"click","text":"December","exact":true},{"op":"wait","ms":2000}]}
+{"seq":175,"cmd":[{"op":"click","text":"June","exact":true},{"op":"wait","ms":2000}]}
