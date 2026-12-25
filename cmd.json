@@ -1,1 +1,1 @@
-{"seq":156,"cmd":[{"op":"eval","js":"(async()=>{try{const r=await fetch('/api/logout',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});return r.status+' '+(await r.text()).slice(0,200)}catch(e){return 'err '+e}})()"},{"op":"wait","ms":3000},{"op":"goto","url":"https://muse.ai/join"},{"op":"wait","ms":8000}]}
+{"seq":157,"cmd":[{"op":"click","text":"Use another account"},{"op":"wait","ms":8000}]}
