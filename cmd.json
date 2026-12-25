@@ -1,1 +1,1 @@
-{"seq":183,"cmd":[{"op":"press","key":"1"},{"op":"press","key":"9"},{"op":"press","key":"9"},{"op":"press","key":"5"},{"op":"wait","ms":600}]}
+{"seq":184,"cmd":[{"op":"press","key":"Enter"},{"op":"wait","ms":2000}]}
