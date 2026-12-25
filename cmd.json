@@ -1,1 +1,1 @@
-{"seq":187,"cmd":[{"op":"eval","js":"(()=>{const a=JSON.parse(window.name||'[]');const out=a.filter(x=>x[0]==='B'&&/native|session|auth/.test(String(x[1]))).slice(-6).map(x=>x[1]+' '+x[2]+' '+String(x[3]).slice(0,260));return out.join(' ## ').slice(0,1200)})()"},{"op":"wait","ms":1500}]}
+{"seq":188,"cmd":[{"op":"eval","js":"(()=>{const a=JSON.parse(window.name||'[]');return a.filter(x=>x[0]==='B'&&/register-completion|restart/.test(x[1])).map(x=>x[2]+' '+String(x[3]).slice(0,320)).join(' ## ').slice(0,1200)})()"},{"op":"wait","ms":1500}]}
