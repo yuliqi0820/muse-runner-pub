@@ -1,1 +1,1 @@
-{"seq":271,"cmd":[{"op":"clickxy","x":679,"y":415},{"op":"wait","ms":1200},{"op":"check"}]}
+{"seq":272,"cmd":[{"op":"fill","sel":"input[name=\"Username\"]","value":"liqiyu1995"},{"op":"wait","ms":600},{"op":"click","sel":"button:has-text(\"Next\")"},{"op":"wait","ms":4000},{"op":"check"}]}
