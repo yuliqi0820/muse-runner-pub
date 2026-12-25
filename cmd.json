@@ -1,1 +1,1 @@
-{"seq":300,"cmd":[{"op":"click","text":"Reactivate","exact":true},{"op":"wait","ms":6000},{"op":"check"}]}
+{"seq":301,"cmd":[{"op":"eval","js":"(()=>Promise.all(['/api/auth/check','/api/session'].map(u=>fetch(u).then(r=>r.text().then(t=>u+' '+r.status+' '+t.replace(/\\s+/g,' ').slice(0,300))).catch(e=>u+' err '+e))).then(a=>a.join(' ;; ')))()"},{"op":"wait","ms":500}]}
