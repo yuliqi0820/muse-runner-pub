@@ -1,1 +1,1 @@
-{"seq":162,"cmd":[{"op":"goto","url":"https://api.mail.tm/domains?page=1"},{"op":"wait","ms":4000}]}
+{"seq":163,"cmd":[{"op":"goto","url":"https://muse.ai/"},{"op":"wait","ms":6000}]}
