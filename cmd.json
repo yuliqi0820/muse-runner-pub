@@ -1,1 +1,1 @@
-{"seq":185,"cmd":[{"op":"eval","js":"(()=>{const b=[...document.querySelectorAll('button')].find(x=>/^Confirm$/i.test(x.innerText.trim()));if(!b)return 'nobtn';if(b.disabled)return 'disabled';b.click();return 'clicked'})()"},{"op":"wait","ms":12000}]}
+{"seq":186,"cmd":[{"op":"net"},{"op":"wait","ms":1500}]}
