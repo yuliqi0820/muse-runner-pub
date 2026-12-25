@@ -1,1 +1,1 @@
-{"seq":207,"cmd":[{"op":"goto","url":"https://muse.ai/join"},{"op":"wait","ms":9000}]}
+{"seq":208,"cmd":[{"op":"eval","js":"(()=>{const el=document.querySelector('input[data-slot=\"input\"]')||document.querySelector('input');if(!el)return 'noinput';const s=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;el.focus();s.call(el,'musecj2uabxn@mailto.plus');el.dispatchEvent(new Event('input',{bubbles:true}));return el.value})()"},{"op":"wait","ms":700},{"op":"click","text":"Continue","exact":true},{"op":"wait","ms":9000}]}
