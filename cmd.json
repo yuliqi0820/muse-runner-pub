@@ -1,1 +1,1 @@
-{"seq":290,"cmd":[{"op":"fill","sel":"input[name=\"Username\"]","value":"yuliqi2001"},{"op":"wait","ms":800},{"op":"click","sel":"button:has-text(\"Next\")"},{"op":"wait","ms":4000},{"op":"check"}]}
+{"seq":291,"cmd":[{"op":"fill","sel":"input[name=\"Passwd\"]","value":"Yuliqi@2001#Mx8"},{"op":"wait","ms":300},{"op":"fill","sel":"input[name=\"PasswdAgain\"]","value":"Yuliqi@2001#Mx8"},{"op":"wait","ms":500},{"op":"click","sel":"button:has-text(\"Next\")"},{"op":"wait","ms":5000},{"op":"check"}]}
