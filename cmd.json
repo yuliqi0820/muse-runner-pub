@@ -1,1 +1,1 @@
-{"seq":275,"cmd":[{"op":"wait","ms":1500},{"op":"check"}]}
+{"seq":276,"cmd":[{"op":"wait","ms":2000},{"op":"check"}]}
