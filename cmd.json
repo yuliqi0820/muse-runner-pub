@@ -1,1 +1,1 @@
-{"seq":165,"cmd":[{"op":"eval","js":"(()=>{const el=document.querySelector('input[data-slot=\"input\"]');if(!el)return 'noinput';const s=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;el.focus();s.call(el,'086289');el.dispatchEvent(new Event('input',{bubbles:true}));return el.value})()"},{"op":"wait","ms":800},{"op":"click","text":"Confirm","exact":true},{"op":"wait","ms":11000}]}
+{"seq":166,"cmd":[{"op":"eval","js":"JSON.stringify([...document.querySelectorAll('input')].map(e=>e.outerHTML.slice(0,260)))"},{"op":"wait","ms":1500}]}
