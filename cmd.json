@@ -1,1 +1,1 @@
-{"seq":280,"cmd":[{"op":"goto","url":"https://accounts.google.com/signup","timeout":60000},{"op":"wait","ms":4500},{"op":"check"}]}
+{"seq":281,"cmd":[{"op":"fill","sel":"#firstName","value":"Liqi"},{"op":"fill","sel":"#lastName","value":"Yu"},{"op":"wait","ms":300},{"op":"click","sel":"button:has-text(\"Next\")"},{"op":"wait","ms":4000},{"op":"check"}]}
