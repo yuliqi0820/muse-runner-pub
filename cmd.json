@@ -1,1 +1,1 @@
-{"seq":146,"cmd":[{"op":"eval","js":"(async()=>{const t=await (await fetch('/_next/static/immutable/chunks/1uxs534fw1q_c.js')).text();const i=t.indexOf('\"activation\"===a.reason');return t.slice(Math.max(0,i-1800),i+900)})()"},{"op":"wait","ms":2500}]}
+{"seq":147,"cmd":[{"op":"eval","js":"(async()=>{const t=await (await fetch('/_next/static/immutable/chunks/1uxs534fw1q_c.js')).text();const s=new Set();for(const m of t.matchAll(/\"(\\/[a-z0-9\\-\\/\\[\\]]{2,40})\"/g))s.add(m[1]);return [...s].join(', ').slice(0,1200)})()"},{"op":"wait","ms":2500}]}
