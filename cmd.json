@@ -1,1 +1,1 @@
-{"seq":140,"cmd":[{"op":"click","text":"Continue","exact":true},{"op":"wait","ms":15000}]}
+{"seq":141,"cmd":[{"op":"eval","js":"(async()=>{const ps=['/onboarding','/welcome','/verify','/verify-age','/age','/age-verification','/identity','/chat','/app','/home','/start','/intro','/waitlist','/settings','/account','/support','/help'];const out={};for(const p of ps){try{const r=await fetch(p,{redirect:'follow'});out[p]=r.status+' '+new URL(r.url).pathname}catch(e){out[p]='err'}}return JSON.stringify(out)})()"},{"op":"wait","ms":2500}]}
