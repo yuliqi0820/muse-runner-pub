@@ -1,1 +1,1 @@
-{"seq":195,"cmd":[{"op":"goto","url":"https://muse.ai/join"},{"op":"wait","ms":9000}]}
+{"seq":196,"cmd":[{"op":"goto","url":"https://muse.ai/join"},{"op":"wait","ms":6000}]}
