@@ -1,1 +1,1 @@
-{"seq":137,"cmd":[{"op":"click","text":"Continue","exact":true},{"op":"wait","ms":15000}]}
+{"seq":138,"cmd":[{"op":"goto","url":"https://muse.ai/"},{"op":"wait","ms":9000},{"op":"fill","sel":"input[aria-label='Mobile number or email']","value":"yuliqi0820@gmail.com"},{"op":"wait","ms":1500},{"op":"click","text":"Continue"},{"op":"wait","ms":8000}]}
