@@ -1,1 +1,1 @@
-{"seq":179,"cmd":[{"op":"clickxy","x":773,"y":355},{"op":"wait","ms":2000}]}
+{"seq":180,"cmd":[{"op":"eval","js":"(()=>{const c=[...document.querySelectorAll('li,div,span')].filter(e=>e.children.length===0&&e.textContent.trim()==='1995'&&getComputedStyle(e).visibility!=='hidden'&&e.getBoundingClientRect().width>0);if(!c.length)return 'none';c[0].scrollIntoView({block:'center'});return c.length+' '+c.map(e=>e.tagName+'/'+e.getAttribute('role')+'/'+e.className.toString().slice(0,30)).join('|')})()"},{"op":"wait","ms":1200}]}
