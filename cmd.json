@@ -1,1 +1,1 @@
-{"seq":161,"cmd":[{"op":"eval","js":"(async()=>{try{const r=await fetch('https://api.mail.tm/domains?page=1',{headers:{'accept':'application/json'}});return r.status+' '+(await r.text()).slice(0,250)}catch(e){return 'ERR '+e}})()"},{"op":"wait","ms":2000}]}
+{"seq":162,"cmd":[{"op":"goto","url":"https://api.mail.tm/domains?page=1"},{"op":"wait","ms":4000}]}
