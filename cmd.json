@@ -1,1 +1,1 @@
-{"seq":255,"cmd":[{"op":"fill","sel":"input[name=\"identifier\"]","value":"8618410994059"},{"op":"wait","ms":600},{"op":"press","key":"Enter"},{"op":"wait","ms":4000},{"op":"check"}]}
+{"seq":256,"cmd":[{"op":"human","n":2},{"op":"clickxy","x":693,"y":356},{"op":"wait","ms":4000},{"op":"check"}]}
