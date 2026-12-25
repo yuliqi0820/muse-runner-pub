@@ -1,1 +1,1 @@
-{"seq":262,"cmd":[{"op":"fill","sel":"#firstName","value":"于立奇"},{"op":"wait","ms":400},{"op":"fill","sel":"#lastName","value":""},{"op":"wait","ms":400},{"op":"click","sel":"button:has-text(\"Next\")"},{"op":"wait","ms":4000},{"op":"check"}]}
+{"seq":263,"cmd":[{"op":"fill","sel":"#firstName","value":"立奇"},{"op":"wait","ms":300},{"op":"fill","sel":"#lastName","value":"于"},{"op":"wait","ms":300},{"op":"click","sel":"button:has-text(\"Next\")"},{"op":"wait","ms":4000},{"op":"check"}]}
